@@ -1,14 +1,10 @@
 const defaults = {
-  projectName: "智能报表工作台",
-  techStack: "Vue 3 + Vite + TypeScript + Element Plus",
   requirement:
     "在报表列表页新增“按业务线筛选”功能。用户可以选择一个或多个业务线，列表应实时刷新；空结果时显示明确的空状态；刷新后保留当前筛选条件。",
   userPath: "进入报表列表页 → 打开业务线筛选 → 选择多个业务线 → 查看列表结果 → 刷新页面",
 };
 
 const fields = {
-  projectName: document.querySelector("#projectName"),
-  techStack: document.querySelector("#techStack"),
   requirement: document.querySelector("#requirement"),
   userPath: document.querySelector("#userPath"),
 };
@@ -25,20 +21,12 @@ function valueOf(fieldName, fallback) {
 }
 
 function buildPrompt() {
-  const projectName = valueOf("projectName", "请补充项目名称");
-  const techStack = valueOf("techStack", "请补充技术栈");
   const requirement = valueOf("requirement", "请在这里粘贴本次改动的完整需求描述");
   const userPath = valueOf("userPath", "请按需求描述中的主要操作路径逐步验证");
 
   return `你是一名严谨的产品/前端验收专家。请基于下面信息，对本次改动进行验收，并输出清晰、可执行的问题清单。
 
 第一部分：上下文
-项目是什么：
-${projectName}
-
-技术栈是什么：
-${techStack}
-
 这次改动的需求是什么：
 """
 ${requirement}
