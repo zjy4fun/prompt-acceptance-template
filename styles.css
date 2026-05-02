@@ -169,6 +169,12 @@ textarea:focus,
   min-height: 0;
 }
 
+.path-input {
+  min-height: 64px;
+  max-height: 86px;
+  overflow: auto;
+}
+
 .prompt-output {
   min-height: 0;
   flex: 1;
