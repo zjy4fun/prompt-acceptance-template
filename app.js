@@ -1,18 +1,19 @@
 const defaults = {
   requirement:
     "在报表列表页新增“按业务线筛选”功能。用户可以选择一个或多个业务线，列表应实时刷新；空结果时显示明确的空状态；刷新后保留当前筛选条件。",
-  userPath: "进入报表列表页 → 打开业务线筛选 → 选择多个业务线 → 查看列表结果 → 刷新页面",
+  userPaths: ["进入报表列表页 → 打开业务线筛选 → 选择多个业务线 → 查看列表结果 → 刷新页面"],
 };
 
 const fields = {
   requirement: document.querySelector("#requirement"),
-  userPath: document.querySelector("#userPath"),
 };
 
 const generatedPrompt = document.querySelector("#generatedPrompt");
 const copyButton = document.querySelector("#copyButton");
 const clearButton = document.querySelector("#clearButton");
 const restoreButton = document.querySelector("#restoreButton");
+const addPathButton = document.querySelector("#addPathButton");
+const pathList = document.querySelector("#pathList");
 const copyStatus = document.querySelector("#copyStatus");
 
 function valueOf(fieldName, fallback) {
@@ -20,9 +21,81 @@ function valueOf(fieldName, fallback) {
   return value || fallback;
 }
 
+function getPathInputs() {
+  return [...pathList.querySelectorAll("[data-path-input]")];
+}
+
+function getUserPaths() {
+  return getPathInputs()
+    .map((input) => input.value.trim())
+    .filter(Boolean);
+}
+
+function formatUserPaths() {
+  const paths = getUserPaths();
+
+  if (paths.length === 0) {
+    return "1. 请按需求描述中的主要操作路径逐步验证";
+  }
+
+  return paths.map((path, index) => `${index + 1}. ${path}`).join("\n");
+}
+
+function createPathItem(value = "") {
+  const item = document.createElement("div");
+  const input = document.createElement("textarea");
+  const removeButton = document.createElement("button");
+
+  item.className = "path-item";
+  input.className = "path-input";
+  input.rows = 2;
+  input.placeholder = "例如：进入页面 → 点击按钮 → 查看结果";
+  input.dataset.pathInput = "true";
+  input.value = value;
+
+  removeButton.className = "remove-path-button";
+  removeButton.type = "button";
+  removeButton.textContent = "×";
+
+  input.addEventListener("input", refreshPrompt);
+  removeButton.addEventListener("click", () => {
+    item.remove();
+    updatePathControls();
+    refreshPrompt();
+    setStatus("已删除一条操作路径。");
+  });
+
+  item.append(input, removeButton);
+  pathList.append(item);
+  updatePathControls();
+
+  return input;
+}
+
+function updatePathControls() {
+  const items = [...pathList.querySelectorAll(".path-item")];
+
+  items.forEach((item, index) => {
+    const input = item.querySelector("[data-path-input]");
+    const removeButton = item.querySelector(".remove-path-button");
+
+    input.setAttribute("aria-label", `操作路径 ${index + 1}`);
+    removeButton.setAttribute("aria-label", `删除操作路径 ${index + 1}`);
+    removeButton.title = `删除操作路径 ${index + 1}`;
+    removeButton.hidden = index === 0;
+  });
+}
+
+function setPaths(paths) {
+  pathList.replaceChildren();
+  const nextPaths = paths.length > 0 ? paths : [""];
+  nextPaths.forEach((path) => createPathItem(path));
+  updatePathControls();
+}
+
 function buildPrompt() {
   const requirement = valueOf("requirement", "请在这里粘贴本次改动的完整需求描述");
-  const userPath = valueOf("userPath", "请按需求描述中的主要操作路径逐步验证");
+  const userPaths = formatUserPaths();
 
   return `你是一名严谨的产品/前端验收专家。请基于下面信息，对本次改动进行验收，并输出清晰、可执行的问题清单。
 
@@ -48,10 +121,10 @@ ${requirement}
 - 如果页面依赖接口或本地状态，请说明数据来源是否可信，是否存在明显同步问题
 
 3. 交互层
-请按照这条操作路径逐步验证：
-${userPath}
+请按照下面操作路径逐条验证：
+${userPaths}
 
-每一步都需要检查：
+每条路径的每一步都需要检查：
 - 用户操作是否可以完成
 - 页面反馈是否及时、明确
 - 操作后的结果是否符合需求预期
@@ -87,7 +160,7 @@ function refreshPrompt() {
 
 function setStatus(message, kind = "success") {
   copyStatus.textContent = message;
-  copyStatus.style.color = kind === "error" ? "var(--copper)" : "var(--green)";
+  copyStatus.style.color = kind === "error" ? "var(--danger)" : "var(--accent)";
 }
 
 async function copyPrompt() {
@@ -113,14 +186,14 @@ function clearInputs() {
   Object.values(fields).forEach((field) => {
     field.value = "";
   });
+  setPaths([""]);
   refreshPrompt();
   setStatus("已清空输入，模板仍会保留占位提醒。");
 }
 
 function restoreDefaults() {
-  Object.entries(defaults).forEach(([key, value]) => {
-    fields[key].value = value;
-  });
+  fields.requirement.value = defaults.requirement;
+  setPaths(defaults.userPaths);
   refreshPrompt();
   setStatus("已恢复示例内容。");
 }
@@ -129,8 +202,16 @@ Object.values(fields).forEach((field) => {
   field.addEventListener("input", refreshPrompt);
 });
 
+addPathButton.addEventListener("click", () => {
+  const input = createPathItem();
+  input.focus();
+  refreshPrompt();
+  setStatus("已添加一条操作路径。");
+});
+
 copyButton.addEventListener("click", copyPrompt);
 clearButton.addEventListener("click", clearInputs);
 restoreButton.addEventListener("click", restoreDefaults);
 
+setPaths(defaults.userPaths);
 refreshPrompt();

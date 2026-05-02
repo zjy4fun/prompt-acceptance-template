@@ -33,15 +33,19 @@
             <textarea id="requirement" rows="5" placeholder="直接粘贴需求描述">在报表列表页新增“按业务线筛选”功能。用户可以选择一个或多个业务线，列表应实时刷新；空结果时显示明确的空状态；刷新后保留当前筛选条件。</textarea>
           </label>
 
-          <label class="field">
-            <span>操作路径</span>
-            <textarea
-              id="userPath"
-              class="path-input"
-              rows="2"
-              placeholder="例如：进入页面 → 点击按钮 → 查看结果"
-            >进入报表列表页 → 打开业务线筛选 → 选择多个业务线 → 查看列表结果 → 刷新页面</textarea>
-          </label>
+          <div class="field path-field">
+            <div class="field-row">
+              <span>操作路径</span>
+              <button
+                class="icon-button"
+                type="button"
+                id="addPathButton"
+                aria-label="添加操作路径"
+                title="添加操作路径"
+              >+</button>
+            </div>
+            <div class="path-list" id="pathList"></div>
+          </div>
 
         </form>
 

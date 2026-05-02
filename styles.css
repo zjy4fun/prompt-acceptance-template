@@ -128,10 +128,18 @@ h2 {
   gap: 6px;
 }
 
-.field span {
+.field span,
+.field-row span {
   color: var(--muted);
   font-size: 0.82rem;
   font-weight: 700;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 input,
@@ -173,6 +181,57 @@ textarea:focus,
   min-height: 64px;
   max-height: 86px;
   overflow: auto;
+}
+
+.path-field {
+  min-height: 0;
+}
+
+.path-list {
+  display: grid;
+  max-height: 178px;
+  gap: 8px;
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.path-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px;
+  gap: 8px;
+  align-items: start;
+}
+
+.path-item:first-child {
+  grid-template-columns: 1fr;
+}
+
+.icon-button,
+.remove-path-button {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.remove-path-button {
+  color: var(--danger);
+}
+
+.remove-path-button[hidden] {
+  display: none;
+}
+
+.icon-button:hover,
+.remove-path-button:hover {
+  filter: brightness(0.96);
 }
 
 .prompt-output {
