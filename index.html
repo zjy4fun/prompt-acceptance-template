@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompt 验收模板生成器</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar" aria-label="页面标题">
+        <div>
+          <p class="eyebrow">AI Review Prompt Kit</p>
+          <h1>Prompt 验收模板生成器</h1>
+        </div>
+        <p class="lead">
+          把项目背景、技术栈和需求描述整理成一份可直接喂给 AI 的验收 prompt，并按 UI、数据、交互三层输出检查标准。
+        </p>
+      </header>
+
+      <section class="workspace" aria-label="Prompt 生成工作区">
+        <form class="panel input-panel" id="promptForm">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Step 01</p>
+              <h2>填写验收上下文</h2>
+            </div>
+            <button class="ghost-button" type="button" id="restoreButton">恢复示例</button>
+          </div>
+
+          <label class="field">
+            <span>项目名称</span>
+            <input
+              id="projectName"
+              type="text"
+              value="智能报表工作台"
+              placeholder="例如：智能报表工作台"
+            />
+          </label>
+
+          <label class="field">
+            <span>技术栈</span>
+            <input
+              id="techStack"
+              type="text"
+              value="Vue 3 + Vite + TypeScript + Element Plus"
+              placeholder="例如：React + Vite + TypeScript"
+            />
+          </label>
+
+          <label class="field tall-field">
+            <span>本次改动需求</span>
+            <textarea id="requirement" rows="9" placeholder="直接粘贴需求描述">在报表列表页新增“按业务线筛选”功能。用户可以选择一个或多个业务线，列表应实时刷新；空结果时显示明确的空状态；刷新后保留当前筛选条件。</textarea>
+          </label>
+
+          <label class="field">
+            <span>操作路径</span>
+            <input
+              id="userPath"
+              type="text"
+              value="进入报表列表页 → 打开业务线筛选 → 选择多个业务线 → 查看列表结果 → 刷新页面"
+              placeholder="例如：进入页面 → 点击按钮 → 查看结果"
+            />
+          </label>
+
+          <div class="quick-notes" aria-label="模板包含内容">
+            <div>
+              <strong>上下文</strong>
+              <span>项目、技术栈、需求原文</span>
+            </div>
+            <div>
+              <strong>验收清单</strong>
+              <span>UI、数据、交互逐层验证</span>
+            </div>
+            <div>
+              <strong>判断标准</strong>
+              <span>阻断性、明显错误、轻微问题</span>
+            </div>
+          </div>
+        </form>
+
+        <section class="panel output-panel" aria-label="生成结果">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Step 02</p>
+              <h2>复制生成的 Prompt</h2>
+            </div>
+            <button class="copy-button" type="button" id="copyButton">一键复制</button>
+          </div>
+
+          <textarea
+            id="generatedPrompt"
+            class="prompt-output"
+            readonly
+            aria-label="生成的验收 prompt"
+          ></textarea>
+
+          <div class="output-footer">
+            <p id="copyStatus" class="status" aria-live="polite">已根据示例内容生成 prompt。</p>
+            <button class="ghost-button" type="button" id="clearButton">清空输入</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
