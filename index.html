@@ -14,7 +14,7 @@
           <h1>Prompt 验收模板生成器</h1>
         </div>
         <p class="lead">
-          把项目背景、技术栈和需求描述整理成一份可直接喂给 AI 的验收 prompt，并按 UI、数据、交互三层输出检查标准。
+          填写项目上下文，实时生成可复制的验收 prompt。
         </p>
       </header>
 
@@ -50,7 +50,7 @@
 
           <label class="field tall-field">
             <span>本次改动需求</span>
-            <textarea id="requirement" rows="9" placeholder="直接粘贴需求描述">在报表列表页新增“按业务线筛选”功能。用户可以选择一个或多个业务线，列表应实时刷新；空结果时显示明确的空状态；刷新后保留当前筛选条件。</textarea>
+            <textarea id="requirement" rows="5" placeholder="直接粘贴需求描述">在报表列表页新增“按业务线筛选”功能。用户可以选择一个或多个业务线，列表应实时刷新；空结果时显示明确的空状态；刷新后保留当前筛选条件。</textarea>
           </label>
 
           <label class="field">
@@ -63,20 +63,6 @@
             />
           </label>
 
-          <div class="quick-notes" aria-label="模板包含内容">
-            <div>
-              <strong>上下文</strong>
-              <span>项目、技术栈、需求原文</span>
-            </div>
-            <div>
-              <strong>验收清单</strong>
-              <span>UI、数据、交互逐层验证</span>
-            </div>
-            <div>
-              <strong>判断标准</strong>
-              <span>阻断性、明显错误、轻微问题</span>
-            </div>
-          </div>
         </form>
 
         <section class="panel output-panel" aria-label="生成结果">
